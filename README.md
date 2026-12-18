@@ -9,7 +9,7 @@ Zan.Data 共存。
 
 - `System.Data` — `DataFrame`（列存 + 查询原语）、`DataCol`、
   `RowGroup`、`ColKind`/`Agg` 枚举（CSV 的 `Csv`/`CsvTable` 已迁至
-  `packages/Zan.Csv` 的 `System.Csv`）
+  `.zan-packages/Zan.Csv` 的 `System.Csv`）
 - `System.Data` — `Stats`（描述统计：均值/中位数/分位/方差/标准差/
   偏度/峰度/相关系数）、`DataFrameStats`（按列名取统计的入口）
 - `System.Data` — `Reshape`（选列/算列/去重/拼接/宽转长/长转宽/转置）、
@@ -123,10 +123,10 @@ DataFrame ma = RollingWindow.Rolling(daily, "v", 7, Agg.Avg);   // 结果列 v_r
 
 ## 消费者
 
-- `packages/Zan.Desktop` 的 `TaskScheduler.ParseCsv`（schtasks
+- `.zan-packages/Zan.Desktop` 的 `TaskScheduler.ParseCsv`（schtasks
   CSV 输出行解析，经 `Zan.Csv` 的 `Csv.ParseRow`）
 - 需要表格数据解析的任何程序（报表、日志归并、数据导出）
-- `packages/Zan.Gui.Charts` 的 `ChartBridge`（DataFrame → 图表数据）
+- `.zan-packages/Zan.Gui.Charts` 的 `ChartBridge`（DataFrame → 图表数据）
 
 ## 已知边界
 
