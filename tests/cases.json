@@ -1,0 +1,27 @@
+{
+  "dataframe_core": {
+    "arc": true,
+    "out": "tests/conformance/dataframe_core.out",
+    "src": "tests/conformance/dataframe_core.zan"
+  },
+  "enterprise_ecosystem_hardening": {
+    "arc": true,
+    "out": "tests/conformance/enterprise_ecosystem_hardening.out",
+    "src": "tests/conformance/enterprise_ecosystem_hardening.zan"
+  },
+  "missing_values": {
+    "arc": true,
+    "out": "tests/conformance/missing_values.out",
+    "src": "tests/conformance/missing_values.zan"
+  },
+  "opt_wave26_core": {
+    "arc": true,
+    "out": "tests/conformance/opt_wave26_core.out",
+    "src": "tests/conformance/opt_wave26_core.zan"
+  },
+  "table_transform": {
+    "arc": true,
+    "out": "tests/conformance/table_transform.out",
+    "src": "tests/conformance/table_transform.zan"
+  }
+}
