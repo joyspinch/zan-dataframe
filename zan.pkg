@@ -4,7 +4,7 @@ version = "1.0.0"
 description = "Pure-Zan tabular data core: columnar DataFrame with type inference, filter/sort/groupby-agg/hash-join; CSV IO via Zan.Csv"
 author = "Zan Team"
 license = "MIT"
-capabilities = ["Native"]
+capabilities = []
 
 [dependencies]
 Zan.Formats = { version = "^1.0.0", source = "github:joyspinch/zan-formats#main" }
