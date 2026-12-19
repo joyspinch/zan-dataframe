@@ -469,7 +469,7 @@ public class DataFrame {
         }
         while (a < mid) { tmp[k] = idx[a]; a = a + 1; k = k + 1; }
         while (b < hi) { tmp[k] = idx[b]; b = b + 1; k = k + 1; }
-        NativeMemory.Copy((nint)idx + (nint)lo * 4, (nint)tmp + (nint)lo * 4, (nint)len * 4);
+        Array.Copy(tmp, lo, idx, lo, len);
     }
 
     private static void MergeSortFloat(int[] idx, int[] tmp, int lo, int hi, List<double> vals, bool desc) {
@@ -515,7 +515,7 @@ public class DataFrame {
         }
         while (a < mid) { tmp[k] = idx[a]; a = a + 1; k = k + 1; }
         while (b < hi) { tmp[k] = idx[b]; b = b + 1; k = k + 1; }
-        NativeMemory.Copy((nint)idx + (nint)lo * 4, (nint)tmp + (nint)lo * 4, (nint)len * 4);
+        Array.Copy(tmp, lo, idx, lo, len);
     }
 
     private static void MergeSortStr(int[] idx, int[] tmp, int lo, int hi, List<string> vals, bool desc) {
@@ -561,7 +561,7 @@ public class DataFrame {
         }
         while (a < mid) { tmp[k] = idx[a]; a = a + 1; k = k + 1; }
         while (b < hi) { tmp[k] = idx[b]; b = b + 1; k = k + 1; }
-        NativeMemory.Copy((nint)idx + (nint)lo * 4, (nint)tmp + (nint)lo * 4, (nint)len * 4);
+        Array.Copy(tmp, lo, idx, lo, len);
     }
 
     // 归并排序（稳定）：对 idx[lo, hi) 排序，tmp 为工作缓冲。
