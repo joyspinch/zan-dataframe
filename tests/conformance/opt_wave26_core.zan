@@ -255,8 +255,8 @@ class OptWave26Core {
                 src[i] = (byte)(((i / 4) + (i % 7) * 13) & 255);
             }
             byte[] comp = Lz4Block.Encode(src, 3);
-            byte[] dec = Lz4Block.Decode(comp, 0, comp.Length, n);
-            Check(dec.Length == n && FnvBytes(dec) == FnvBytes(src), "lz4 compressible size=" + Convert.ToString(n));
+            byte[]? dec = Lz4Block.Decode(comp, 0, comp.Length, n);
+            Check(dec != null && dec.Length == n && FnvBytes(dec) == FnvBytes(src), "lz4 compressible size=" + Convert.ToString(n));
         }
 
         // Overlapping short-offset RLE matches (offsets 1, 2, 3)
@@ -297,8 +297,9 @@ class OptWave26Core {
             + "  </ns:item>\r\n"
             + "</ns:root>\r\n";
         XmlDocument doc = XmlDocument.Parse(xml);
-        XmlNode root = doc.RootElement();
+        XmlNode? root = doc.RootElement();
         Check(root != null, "xml root non-null");
+        if (root == null) { return; }
         Check(root.LocalName() == "root", "xml root local");
         Check(root.Attr("ver") == "1.0", "xml attr local fallback");
         Check(root.Attr("ns:ver") == "1.0", "xml attr exact");
@@ -314,8 +315,9 @@ class OptWave26Core {
 
         string compact = doc.ToXml();
         XmlDocument doc2 = XmlDocument.Parse(compact);
-        XmlNode r2 = doc2.RootElement();
+        XmlNode? r2 = doc2.RootElement();
         Check(r2 != null, "xml roundtrip root");
+        if (r2 == null) { return; }
         XmlNode e2 = r2.Elements("item")[0].Element("edge");
         Check(e2 != null && e2.InnerText() == "has ]]> split ]] end", "xml compact roundtrip");
 
