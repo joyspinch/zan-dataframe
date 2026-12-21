@@ -3,7 +3,7 @@ namespace_root = "Zan.DataFrame"
 version = "1.0.0"
 description = "Pure-Zan tabular data core: columnar DataFrame with type inference, filter/sort/groupby-agg/hash-join; CSV IO via Zan.Csv"
 author = "Zan Team"
-license = "MIT"
+license = "LicenseRef-Zan-MIT-Custom"
 capabilities = []
 
 [dependencies]
