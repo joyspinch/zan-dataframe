@@ -90,8 +90,9 @@ public class Missing {
         List<string> names = df.Names();
         for (int i = 0; i < names.Count; i = i + 1) {
             string name = names[i];
-            if (!values.ContainsKey(name)) { continue; }
-            Missing.FillColStr(outDf.cols[i], outDf.Rows(), values[name]);
+            string fillVal = null;
+            if (!values.TryGetValue(name, out fillVal)) { continue; }
+            Missing.FillColStr(outDf.cols[i], outDf.Rows(), fillVal);
         }
         return outDf;
     }
